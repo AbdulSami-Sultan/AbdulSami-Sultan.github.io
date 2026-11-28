@@ -26,6 +26,8 @@ async function initializePortfolioAnalytics() {
         window.dataLayer.push({ event: name, ...parameters });
     });
     trackScroll((percent) => report("portfolio_scroll_depth", { depth_percent: percent }));
+    const caseStudy = document.querySelector("main[data-project-id]");
+    if (caseStudy) report("case_study_open", { project_id: caseStudy.dataset.projectId });
     trackViews(report);
     trackInteractions(report);
 }

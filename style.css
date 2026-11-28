@@ -262,3 +262,17 @@ details[open] > .catalog-row::after { content: "−"; }
 .catalog-filters button[aria-pressed="true"] { background: var(--blue); color: var(--white); }
 
 .feature-screens figcaption { padding: .5rem .3rem; font-size: .75rem; }
+
+.hero-contact { align-self: center; padding: .6rem 0; }
+.case-page { width: min(100% - 3rem, 56rem); }
+.case-page-intro img { border-radius: 1rem; margin-bottom: 1.25rem; }
+.case-page-intro .title { font-size: clamp(2.65rem, 6vw, 4.5rem); }
+.case-page-lead { max-width: 42rem; margin-top: 1rem; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.35rem); }
+.case-page-facts { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-top: 1.35rem; }
+.case-page-facts dt { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.case-page-body { display: grid; gap: 1.5rem; max-width: 44rem; margin-block: 2rem; padding-block: 1.5rem; border-block: 1px solid var(--line); }
+.case-page-body h2, .case-page-gallery h2 { font-weight: 600; font-size: 1.35rem; margin-bottom: .4rem; }
+.case-page-body p { color: var(--muted); }
+.case-page-gallery { max-width: 38rem; }
+.case-page-gallery .feature-screens { margin-top: 1rem; }
+.case-page-links { margin-top: 1.5rem; }
