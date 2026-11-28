@@ -36,7 +36,7 @@ function trackViews(report) {
     const views = new Map();
     const observer = new IntersectionObserver((entries) => {
         for (const { target, isIntersecting, intersectionRatio } of entries) {
-            if (!isIntersecting || intersectionRatio < 0.5) continue;
+            if (!isIntersecting || intersectionRatio < 0.5 || target.closest("[inert]")) continue;
             observer.unobserve(target);
             const onView = views.get(target);
             views.delete(target);
@@ -68,6 +68,18 @@ function trackViews(report) {
         const event = project.matches(".project-gallery") ? "project_gallery_view" : "featured_project_view";
         observe(heading, () => report(event, { project_id: project.dataset.projectId }));
     }
+    for (const link of document.querySelectorAll("#highlights-track figure a")) {
+        const photoId = decodeURIComponent(link.pathname.split("/").pop());
+        observe(link, () => report("photo_preview_view", { section_id: "highlights", photo_id: photoId }));
+    }
+    document.addEventListener("portfolio:carousel", (event) => {
+        const activeCard = event.target.querySelector(".is-active");
+        const preview = (activeCard?.querySelector("h3") || activeCard?.querySelector("a"));
+        if (!preview || !views.has(preview)) return;
+        observer.unobserve(preview);
+        observer.observe(preview);
+    });
+
     for (const link of document.querySelectorAll(".writing-card [data-article-id]")) {
         observe(link.querySelector("h3"), () => report("article_preview_view", { article_id: link.dataset.articleId }));
     }
@@ -75,14 +87,14 @@ function trackViews(report) {
 
 function trackInteractions(report) {
     function trackActivation(event) {
-        if (event.type === "auxclick" && event.button !== 1) return;
+        if (event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
         const control = event.target.closest("a[href], summary[data-project-heading], button[data-filter], .menu-toggle");
         if (!control) return;
 
         if (control.matches("button[data-filter]")) {
             report("project_filter_select", { filter_id: control.dataset.filter });
         } else if (control.matches(".menu-toggle")) {
-            const action = control.getAttribute("aria-expanded") === "true" ? "close" : "open";
+            const action = control.getAttribute("aria-expanded") === "true" ? "open" : "close";
             report("menu_toggle", { action });
         } else if (control.matches("summary")) {
             report("project_catalog_tap", { project_id: control.closest(".case-card").id });
@@ -91,8 +103,14 @@ function trackInteractions(report) {
         }
     }
 
-    document.addEventListener("click", trackActivation, { capture: true });
+    document.addEventListener("click", trackActivation);
     document.addEventListener("auxclick", trackActivation, { capture: true });
+    document.addEventListener("portfolio:carousel", (event) => {
+        report("carousel_navigate", {
+            section_id: event.target.closest("section[id]").id,
+            ...event.detail,
+        });
+    });
     document.addEventListener("toggle", (event) => {
         const details = event.target;
         if (!details.matches("details[open]")) return;
@@ -102,14 +120,9 @@ function trackInteractions(report) {
         const name = details.matches(".gallery-more") ? "project_screens_expand" : "case_study_open";
         report(name, { project_id: project.dataset.projectId || project.id });
     }, { capture: true });
-
-    const form = document.getElementById("enquiry-form");
-    if (form) {
-        form.addEventListener("input", () => report("contact_form_start"), { once: true });
-        document.addEventListener("submit", (event) => {
-            if (event.target === form) report("contact_draft_open");
-        }, { capture: true });
-    }
+    const enquiry = document.getElementById("enquiry-form");
+    enquiry?.addEventListener("input", () => report("contact_form_start"), { once: true });
+    enquiry?.addEventListener("portfolio:contact-sent", () => report("contact_form_submit"));
 }
 
 function trackLink(link, report) {

@@ -14,6 +14,7 @@
     .nav-links { width: 100%; align-items: flex-start; }
     .nav-links.is-enhanced { flex-direction: column; border-top: 1px solid var(--line); padding-top: .8rem; }
     .nav-links > a:not(.btn) { display: inline-flex; min-height: 2.75rem; align-items: center; }
+    .enquiry-grid { grid-template-columns: 1fr; }
     .hero, .principles, .featured-grid, .about-layout, .contact-panel, .case-content, .experience-row { grid-template-columns: 1fr; }
     .hero h1 { font-size: clamp(2.65rem, 10.5vw, 4.15rem); }
     .hero-stack { margin-top: 1.35rem; }
@@ -29,7 +30,6 @@
 }
 
 @media (max-width: 24rem) {
-    .enquiry-grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

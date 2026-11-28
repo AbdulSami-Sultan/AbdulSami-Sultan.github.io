@@ -163,3 +163,7 @@ The portfolio also includes a Google Tag Manager container. If Firebase Analytic
 | `contact_email_click`, `contact_form_start`, `contact_draft_open` | A visitor activates the email link, starts editing the enquiry form, or submits it to open an email draft. |
 
 Use `section_view` for a single cross-section report. For GA4 reports that break events down by parameters, register dimensions such as `section_id`, `project_id`, `article_id`, and `placement_id`. Contact events omit form values and email addresses. Medium reads are measured on Medium itself.
+
+## Contact form setup
+
+Copy `integrations/contact-form.gs` into an Apps Script project owned by the Google account that owns the portfolio Google Form. Deploy it as a web app that runs as you and is accessible to anyone, then place its production `/exec` URL in the contact form’s `data-endpoint` attribute in `index.html`. Verify from a signed-out browser that a test message displays the success banner and appears under Responses in Google Forms. The site keeps the direct email link available while the endpoint is unset.
