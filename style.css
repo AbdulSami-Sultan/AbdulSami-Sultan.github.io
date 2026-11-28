@@ -65,7 +65,9 @@ section[id], article[id], #app-screens { scroll-margin-top: 1.25rem; }
 .principles h3 { font-size: .85rem; }
 .principles p:not(.section-label) { margin-top: .3rem; font-size: .9rem; }
 
-#work, #projects, #about { border-top: 1px solid var(--line); }
+#work, #about, .work-case-studies { border-top: 1px solid var(--line); }
+.work-case-studies { margin-top: clamp(2.5rem, 6vw, 4.5rem); padding-top: clamp(1.5rem, 4vw, 2.75rem); }
+.work-case-studies .title { margin-top: 0; }
 .featured-grid, .about-layout, .contact-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2rem); }
 .featured-grid h3 { margin-top: 1.2rem; font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 500; }
 .featured-grid article > p { margin-top: .3rem; color: var(--muted); }
