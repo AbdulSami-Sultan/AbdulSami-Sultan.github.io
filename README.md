@@ -143,33 +143,56 @@ I'm always happy to chat about iOS development, architecture patterns, VPN tech,
 
 </div>
 
-## Firebase Analytics setup
+## Development
 
-Copy `.env.example` to `.env` and fill in the values from the Firebase web app config. Run `node generate-firebase-config.mjs` with Node.js 22 or newer after changing the values.
+The site is a React 18 + Vite + Tailwind CSS v4 app with [Motion](https://motion.dev) animations. Its design comes from the Figma Make file "Portfolio website – awwwwards style", with the placeholder content replaced by the real portfolio.
 
-Include `firebase-config.generated.js` in the published site files to enable Analytics. Keep `.env` outside the published files. The generated module is public browser configuration and should contain only Firebase web app settings. Both files are ignored by Git. GitHub Pages deployments from a branch need a build or upload step to include the generated module.
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # typecheck, build to dist/, and write a page per route
+npm run preview    # serve dist/ at http://localhost:4173
+```
 
-The portfolio also includes a Google Tag Manager container. If Firebase Analytics is unavailable, the site puts the custom events on the Tag Manager data layer. The container's `CE - Portfolio events` Custom Event trigger and `GA4 Event - Portfolio events` tag forward every event below to GA4 with its parameters. When you add a new event to the site, also add its name to that trigger's regex.
+| Path | Contents |
+|---|---|
+| `src/data/site.ts`, `src/data/projects.ts` | All copy, links, and image paths. Edit text here, not in components. |
+| `src/components/`, `src/pages/` | Home sections, the `/work` archive, and `/work/:slug` project pages |
+| `src/lib/analytics.ts` | Tag Manager data layer events (see below) |
+| `src/lib/contact.ts` | Contact form submission |
+| `public/` | Images, portraits, and résumés, served at the same URLs as before (`/Resume/…`, `/assets/…`) |
+| `scripts/prerender-routes.mjs` | Copies `dist/index.html` into `dist/work/` and `dist/work/<slug>/` with per-page titles, so deep links load on GitHub Pages |
+
+Old one-page links such as `/#connect-by-vl` redirect to the matching `/work/<slug>` page.
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages on every push to `main`. In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. Until then, Pages keeps serving `main` as static files, which no longer works once this app is merged.
+
+## Analytics
+
+The site loads Google Tag Manager container `GTM-TP927KRW`. `src/lib/analytics.ts` pushes custom events to the Tag Manager data layer, and the container's `CE - Portfolio events` Custom Event trigger and `GA4 Event - Portfolio events` tag forward them to GA4 (`G-Y99VG2LD0Q`) with their parameters. Each push clears the 12 parameter keys, so a value from one event never carries over to the next. When you add a new event to the site, also add its name to that trigger's regex.
 
 | Event | When it fires |
 |---|---|
-| `section_view` | At least half of a section heading is visible for the first time on a page load. Existing section-specific events remain available. |
-| `catalog_view`, `experience_view`, `projects_view`, `career_highlights_view`, `medium_section_view`, `contact_section_view` | Fire alongside `section_view` for the case study catalog (`#projects`), experience (`#work-experience`), project galleries (`#project-galleries`), career highlights (`#highlights`), writing (`#writing`), and contact (`#contact`) sections. |
-| `testimonial_view` | Fires alongside `section_view` for a `#testimonials` section. The page has no such section yet, so this event doesn't fire today. |
-| `section_tap`, `menu_toggle` | A visitor follows an in-page link or uses the mobile menu button. |
-| `portfolio_scroll_depth` | The visitor reaches 25%, 50%, 75%, or 100% scroll depth. |
-| `featured_project_view`, `project_gallery_view`, `case_study_view` | A featured project, project gallery, or catalog entry becomes visible. |
-| `project_catalog_tap`, `case_study_open`, `project_filter_select`, `project_screens_expand` | A visitor activates a catalog row, opens a case study, selects a filter, or reveals more screenshots. |
-| `carousel_navigate` | A visitor moves a screenshot or project carousel by arrow, dot, swipe, or keyboard. |
-| `resume_download`, `photo_view`, `app_store_click` | A visitor activates a résumé, photo, screenshot, or App Store link. |
+| `section_view` | At least half of a section heading is visible for the first time on a page. |
+| `catalog_view`, `experience_view`, `projects_view`, `career_highlights_view`, `medium_section_view`, `contact_section_view` | Fire alongside `section_view` for the `/work` archive (`#projects`), experience (`#work-experience`), a project page's screenshots (`#project-galleries`), career highlights (`#highlights`), writing (`#writing`), and contact (`#contact`). |
+| `section_tap`, `menu_toggle` | A visitor follows a link to a section on the same page or uses the mobile menu button. |
+| `portfolio_scroll_depth` | The visitor reaches 25%, 50%, 75%, or 100% scroll depth on a page. |
+| `featured_project_view`, `project_gallery_view`, `case_study_view` | A featured project on the home page, a project page's screenshots, or an archive card becomes visible. |
+| `project_catalog_tap`, `case_study_open`, `project_filter_select`, `project_screens_expand` | A visitor opens a project from the archive, lands on a project page, selects an archive filter, or reveals more screenshots. |
+| `carousel_navigate` | A visitor moves the career highlights carousel by arrow, swipe, or keyboard. |
+| `resume_download`, `photo_view`, `app_store_click` | A visitor activates a résumé, photo or screenshot, or App Store link. |
 | `photo_preview_view` | A career highlights photo becomes visible. |
 | `article_preview_view`, `medium_open` | A writing card becomes visible or a visitor opens a Medium link. |
 | `portfolio_outbound_click` | A visitor activates another external HTTPS link. The event includes its hostname. |
-| `contact_email_click`, `contact_bubble_click` | A visitor activates the email link or the floating contact bubble. |
-| `contact_form_start`, `contact_form_submit` | A visitor starts editing the enquiry form, or the form's message is confirmed as delivered. |
+| `contact_email_click` | A visitor activates the email link. |
+| `contact_form_start`, `contact_form_submit` | A visitor starts filling in the message form, or the form's message is confirmed as delivered. |
 
-Use `section_view` for a single cross-section report. For GA4 reports that break events down by parameters, register dimensions such as `section_id`, `project_id`, `article_id`, and `placement_id`. Contact events omit form values and email addresses. Medium reads are measured on Medium itself.
+`testimonial_view` and `contact_bubble_click` are still in the Tag Manager trigger, but the redesigned site has no testimonials section or floating contact bubble, so they don't fire. GA4 records page changes inside the app through enhanced measurement's browser-history page views.
+
+The repository still contains `generate-firebase-config.mjs` and `.env.example` from the earlier Firebase setup. The build doesn't use them: sending events through both Firebase and Tag Manager would count each page view twice in the same GA4 property.
 
 ## Contact form setup
 
-Copy `integrations/contact-form.gs` into an Apps Script project owned by the Google account that owns the portfolio Google Form. Deploy it as a web app that runs as you and is accessible to anyone, then place its production `/exec` URL in the contact form’s `data-endpoint` attribute in `index.html`. Verify from a signed-out browser that a test message displays the success banner and appears under Responses in Google Forms. The form posts to the endpoint and shows an error with the direct email link if delivery can't be confirmed.
+Copy `integrations/contact-form.gs` into an Apps Script project owned by the Google account that owns the portfolio Google Form. Deploy it as a web app that runs as you and is accessible to anyone, then put its production `/exec` URL in `contactEndpoint` in `src/data/site.ts`. Verify from a signed-out browser that a test message shows the success state and appears under Responses in Google Forms. If delivery can't be confirmed, the form keeps the message and offers the email link instead.

@@ -1,3 +1,5 @@
 .env
 firebase-config.generated.js
 .DS_Store
+node_modules/
+dist/
