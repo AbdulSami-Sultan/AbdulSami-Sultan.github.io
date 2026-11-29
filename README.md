@@ -149,11 +149,13 @@ Copy `.env.example` to `.env` and fill in the values from the Firebase web app c
 
 Include `firebase-config.generated.js` in the published site files to enable Analytics. Keep `.env` outside the published files. The generated module is public browser configuration and should contain only Firebase web app settings. Both files are ignored by Git. GitHub Pages deployments from a branch need a build or upload step to include the generated module.
 
-The portfolio also includes a Google Tag Manager container. If Firebase Analytics is unavailable, the site puts the custom events on the Tag Manager data layer. In Tag Manager, configure a Custom Event trigger and a GA4 Event tag to forward each event you want to collect.
+The portfolio also includes a Google Tag Manager container. If Firebase Analytics is unavailable, the site puts the custom events on the Tag Manager data layer. The container's `CE - Portfolio events` Custom Event trigger and `GA4 Event - Portfolio events` tag forward every event below to GA4 with its parameters. When you add a new event to the site, also add its name to that trigger's regex.
 
 | Event | When it fires |
 |---|---|
 | `section_view` | At least half of a section heading is visible for the first time on a page load. Existing section-specific events remain available. |
+| `catalog_view`, `experience_view`, `projects_view`, `career_highlights_view`, `medium_section_view`, `contact_section_view` | Fire alongside `section_view` for the case study catalog (`#projects`), experience (`#work-experience`), project galleries (`#project-galleries`), career highlights (`#highlights`), writing (`#writing`), and contact (`#contact`) sections. |
+| `testimonial_view` | Fires alongside `section_view` for a `#testimonials` section. The page has no such section yet, so this event doesn't fire today. |
 | `section_tap`, `menu_toggle` | A visitor follows an in-page link or uses the mobile menu button. |
 | `portfolio_scroll_depth` | The visitor reaches 25%, 50%, 75%, or 100% scroll depth. |
 | `featured_project_view`, `project_gallery_view`, `case_study_view` | A featured project, project gallery, or catalog entry becomes visible. |
