@@ -1,20 +1,20 @@
 <div align="center">
 
-![header](https://capsule-render.vercel.app/api?type=waving&color=0:007AFF,100:5856D6&height=220&section=header&text=Hey%2C%20I'm%20Sami%20👋&animation=twinkling&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=Senior%20iOS%20Engineer%20%7C%20Swift%20%7C%20SwiftUI%20%7C%20UIKit&descAlignY=58&descSize=18)
+![header](https://capsule-render.vercel.app/api?type=waving&color=0:007AFF,100:5856D6&height=220&section=header&text=Hey%2C%20I'm%20Sami%20👋&animation=twinkling&fontSize=48&fontColor=ffffff&fontAlignY=38&desc=Senior%20iOS%20%26%20macOS%20Engineer%20%7C%20Swift%20%7C%20SwiftUI%20%7C%20UIKit&descAlignY=58&descSize=18)
 
 <img src="Portrait/Abdul_Sami_Sultan.jpeg" width="140" height="140" style="border-radius: 50%;" alt="Abdul Sami Sultan"/>
 
 ### Abdul Sami Sultan
-**Senior iOS Engineer · Karachi, Pakistan 🇵🇰**
+**Senior iOS & macOS Engineer · Rome, Italy 🇮🇹 · Open to opportunities**
 
-*Building high-impact iOS apps used by millions — Swift, SwiftUI, UIKit, MVVM & more.*
+*Thoughtful apps, native to iOS — for iPhone, iPad, and Mac, built with Swift, SwiftUI, UIKit, MVVM & more.*
 
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-007AFF?style=for-the-badge&logoColor=white)](https://abdulsami-sultan.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abdulsami-sultan/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AbdulSami-Sultan)
 [![Medium](https://img.shields.io/badge/Medium-000000?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@abdulsami923)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:abdulsami923@gmail.com)
-[![Resume](https://img.shields.io/badge/Resume-30D158?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](Resume/Abdul_Sami_Sultan_Resume.pdf)
+[![Resume](https://img.shields.io/badge/Resume-30D158?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](Resume/Abdul_Sami_Sultan_Public_Resume.pdf)
 
 <br/>
 
@@ -28,9 +28,9 @@
 
 ## 👋 Welcome, fellow developer!
 
-Thanks for stopping by — glad you're here! I'm **Abdul Sami Sultan**, a Senior iOS Engineer with **5+ years** of experience shipping polished, production-grade iOS apps used by millions of people around the world.
+Thanks for stopping by — glad you're here! I'm **Abdul Sami Sultan**, a Senior iOS Engineer based in Rome with **5+ years** of experience building, shipping, and maintaining native apps for iPhone, iPad, and Mac.
 
-I specialise in building complex iOS features — from **VPN & network tunnelling** (IvacyVPN, PureVPN, OysterVPN) to **consumer apps** — with a strong focus on clean architecture, performance, and maintainability. I've recently been leveraging **AI tooling** (Claude Code) to drive development velocity at SpurSol.
+My work spans **enterprise appraisal software** (Connect by ValueLink), **VPN & cybersecurity products** (PureVPN, OysterVPN), and **consumer apps**, with a strong focus on clean architecture, performance, and maintainability. I'm currently studying ICT and Internet Engineering at the University of Rome Tor Vergata.
 
 Whether you're here to check out my projects, grab a snippet of inspiration, or just curious — feel free to look around, drop a ⭐ on anything useful, and reach out!
 
@@ -75,19 +75,18 @@ Whether you're here to check out my projects, grab a snippet of inspiration, or 
 
 | Period | Role | Company |
 |---|---|---|
-| Jul 2025 – Present | **Senior Software Engineer** | SpurSol |
-| Jan 2024 – Jun 2025 | **Senior Software Engineer — iOS** | Disrupt.com (Gaditek) · IvacyVPN |
-| Sep 2022 – Apr 2024 | **Software Engineer — iOS** | PureSquare (Gaditek) · PureVPN |
-| Feb 2022 – Aug 2022 | **iOS Developer** | Salsoft Technologies · OysterVPN |
+| Jul 2025 – Sep 2026 | **Senior Software Engineer — iOS** | SpurSol · Connect by ValueLink |
+| Sep 2022 – Jun 2025 | **Senior Software Engineer — iOS** | Disrupt.com (Gaditek) / PureSquare · PureVPN |
+| Feb 2022 – Aug 2022 | **Software Engineer — iOS** | Salsoft Technologies · OysterVPN |
 | Aug 2021 – Jan 2022 | **iOS Developer** | Novatex Limited · Sasta Tareen |
-| Jan 2021 – Jul 2021 | **iOS Developer (Intern)** | Orenda Project · Taleemabad |
+| Oct 2020 – Jul 2021 | **iOS Developer (Intern)** | Orenda · Taleemabad |
 
 ### Highlights
-- 🚀 **IvacyVPN & PureVPN** — Shipped iOS/macOS features for enterprise VPN products with **6,500+ servers** across **71+ countries**
-- 🔒 **OysterVPN** — Built a full VPN client using Apple's **Network Extension** framework with IPSec, IKEv2 & OpenVPN support
-- 🛒 **Sasta Tareen** — Maintained Pakistan's first grocery price-comparison app with **18,000+ products**
-- ⚡ **CI/CD** — Implemented automated deployment pipelines to dramatically reduce release cycle times
-- 🤖 **AI-Augmented Dev** — Leveraging Claude Code to accelerate the development cycle at SpurSol
+- 🏢 **Connect by ValueLink** — Led iOS development and technical delivery for an appraisal management app; maintained Swift apps, reviewed code, and managed Azure DevOps CI/CD pipelines
+- 🚀 **PureVPN** — Improved connection reliability and app stability on iOS and macOS, and built a dark web security feature for macOS backed by unit tests
+- 🔒 **OysterVPN** — Built native iOS interfaces and reusable **Network Extension** modules supporting IKEv2, IPsec & OpenVPN
+- 🛒 **Sasta Tareen** — Helped maintain Pakistan's first grocery price-comparison app, improving performance and responsive layouts
+- 📚 **Taleemabad** — Contributed to an education app through native development, code reviews, debugging, and Auto Layout
 
 ---
 
@@ -95,16 +94,18 @@ Whether you're here to check out my projects, grab a snippet of inspiration, or 
 
 | Project | Stack | Link |
 |---|---|---|
+| **Connect by ValueLink** — Enterprise appraisal management app | Swift · Azure DevOps · iOS | [![App Store](https://img.shields.io/badge/App_Store-007AFF?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/us/app/connect-by-valuelink/id1314908095) |
+| **PureVPN** — Secure, private VPN for iOS & macOS | Swift · iOS · macOS | [![App Store](https://img.shields.io/badge/App_Store-007AFF?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/us/app/purevpn-secure-private-vpn/id594506418) |
 | **ABB Quiz App** — Multiplayer quiz game with real-time leaderboard | Swift · UIKit · Firebase | [![App Store](https://img.shields.io/badge/App_Store-007AFF?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/us/app/abb-quiz-app/id1538281636) |
 | **OysterVPN** — Fast & secure VPN for iOS & macOS | Swift · NetworkExtension · MVVM | [![App Store](https://img.shields.io/badge/App_Store-007AFF?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/ca/app/oystervpn-secure-and-fast-vpn/id1639558080) |
-| **Sanatkar** — Artisan marketplace app | Swift · UIKit | — |
+| **Sanatkar** — Artisan marketplace app | Swift · UIKit | [![App Store](https://img.shields.io/badge/App_Store-007AFF?style=flat-square&logo=appstore&logoColor=white)](https://apps.apple.com/us/app/sanatkar/id1527036667) |
 | **Social Media App** — Full-stack social platform | React Native · Firebase | [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/AbdulSami-Sultan/Social-Media-App) |
 
 ---
 
 ## 🎓 Education
 
-- 🎓 **MSc Computer Science** — IBA Karachi · CGPA 3.2
+- 🎓 **ICT and Internet Engineering** — University of Rome Tor Vergata (in progress)
 - 🎓 **BSc Computer Science** — DHA Suffa University, Karachi
 
 ---
@@ -148,22 +149,27 @@ Copy `.env.example` to `.env` and fill in the values from the Firebase web app c
 
 Include `firebase-config.generated.js` in the published site files to enable Analytics. Keep `.env` outside the published files. The generated module is public browser configuration and should contain only Firebase web app settings. Both files are ignored by Git. GitHub Pages deployments from a branch need a build or upload step to include the generated module.
 
-The portfolio also includes a Google Tag Manager container. If Firebase Analytics is unavailable, the site puts the custom events on the Tag Manager data layer. In Tag Manager, configure a Custom Event trigger and a GA4 Event tag to forward each event you want to collect.
+The portfolio also includes a Google Tag Manager container. If Firebase Analytics is unavailable, the site puts the custom events on the Tag Manager data layer. The container's `CE - Portfolio events` Custom Event trigger and `GA4 Event - Portfolio events` tag forward every event below to GA4 with its parameters. When you add a new event to the site, also add its name to that trigger's regex.
 
 | Event | When it fires |
 |---|---|
 | `section_view` | At least half of a section heading is visible for the first time on a page load. Existing section-specific events remain available. |
+| `catalog_view`, `experience_view`, `projects_view`, `career_highlights_view`, `medium_section_view`, `contact_section_view` | Fire alongside `section_view` for the case study catalog (`#projects`), experience (`#work-experience`), project galleries (`#project-galleries`), career highlights (`#highlights`), writing (`#writing`), and contact (`#contact`) sections. |
+| `testimonial_view` | Fires alongside `section_view` for a `#testimonials` section. The page has no such section yet, so this event doesn't fire today. |
 | `section_tap`, `menu_toggle` | A visitor follows an in-page link or uses the mobile menu button. |
 | `portfolio_scroll_depth` | The visitor reaches 25%, 50%, 75%, or 100% scroll depth. |
 | `featured_project_view`, `project_gallery_view`, `case_study_view` | A featured project, project gallery, or catalog entry becomes visible. |
 | `project_catalog_tap`, `case_study_open`, `project_filter_select`, `project_screens_expand` | A visitor activates a catalog row, opens a case study, selects a filter, or reveals more screenshots. |
+| `carousel_navigate` | A visitor moves a screenshot or project carousel by arrow, dot, swipe, or keyboard. |
 | `resume_download`, `photo_view`, `app_store_click` | A visitor activates a résumé, photo, screenshot, or App Store link. |
+| `photo_preview_view` | A career highlights photo becomes visible. |
 | `article_preview_view`, `medium_open` | A writing card becomes visible or a visitor opens a Medium link. |
 | `portfolio_outbound_click` | A visitor activates another external HTTPS link. The event includes its hostname. |
-| `contact_email_click`, `contact_form_start`, `contact_draft_open` | A visitor activates the email link, starts editing the enquiry form, or submits it to open an email draft. |
+| `contact_email_click`, `contact_bubble_click` | A visitor activates the email link or the floating contact bubble. |
+| `contact_form_start`, `contact_form_submit` | A visitor starts editing the enquiry form, or the form's message is confirmed as delivered. |
 
 Use `section_view` for a single cross-section report. For GA4 reports that break events down by parameters, register dimensions such as `section_id`, `project_id`, `article_id`, and `placement_id`. Contact events omit form values and email addresses. Medium reads are measured on Medium itself.
 
 ## Contact form setup
 
-Copy `integrations/contact-form.gs` into an Apps Script project owned by the Google account that owns the portfolio Google Form. Deploy it as a web app that runs as you and is accessible to anyone, then place its production `/exec` URL in the contact form’s `data-endpoint` attribute in `index.html`. Verify from a signed-out browser that a test message displays the success banner and appears under Responses in Google Forms. The site keeps the direct email link available while the endpoint is unset.
+Copy `integrations/contact-form.gs` into an Apps Script project owned by the Google account that owns the portfolio Google Form. Deploy it as a web app that runs as you and is accessible to anyone, then place its production `/exec` URL in the contact form’s `data-endpoint` attribute in `index.html`. Verify from a signed-out browser that a test message displays the success banner and appears under Responses in Google Forms. The form posts to the endpoint and shows an error with the direct email link if delivery can't be confirmed.
